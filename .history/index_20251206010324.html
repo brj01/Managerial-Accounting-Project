@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Scale Engine | Bank Misr Startup Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b234a;
+      --navy-dark: #06142e;
+      --gold: #d6ac32;
+      --gold-soft: #efd47b;
+      --cream: #f9f7f2;
+      --text: #1c1c1c;
+      --muted: #394969;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #eef3fb;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      color: var(--text);
+      padding: 28px;
+    }
+    .poster {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 6px solid var(--navy);
+      border-radius: 12px;
+      padding: 22px 26px 30px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .top-bar {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 6px;
+      gap: 10px;
+    }
+    .logo-left, .logo-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .crest {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff8d8, var(--gold));
+      border: 2px solid rgba(255,255,255,0.6);
+      position: relative;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.15);
+    }
+    .crest:after {
+      content: "BM";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+    .wave {
+      width: 68px;
+      height: 48px;
+      position: relative;
+      background: linear-gradient(135deg, #124d9b, #2f8de4);
+      clip-path: polygon(0 35%, 60% 0, 100% 40%, 70% 70%, 85% 100%, 20% 75%);
+    }
+    h1 {
+      margin: 22px 0 0;
+      font-size: 42px;
+      line-height: 1.05;
+      font-weight: 700;
+    }
+    h1 strong { color: var(--navy-dark); }
+    .subtitle {
+      margin: 4px 0 18px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .info-strip {
+      background: var(--gold);
+      color: #1b1406;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: #102c5a;
+      color: #f6f7fb;
+      border-radius: 8px;
+      padding: 16px 18px;
+      border: 2px solid #0b2450;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .panel .item {
+      margin-bottom: 12px;
+    }
+    .panel .item strong {
+      display: block;
+      font-size: 16px;
+      color: #fff;
+    }
+    .panel .item p {
+      margin: 4px 0 0;
+      color: #dbe6ff;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .right-blocks {
+      display: grid;
+      gap: 12px;
+    }
+    .block {
+      background: #f8fbff;
+      border: 2px solid #d7e2ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 14px rgba(10,31,68,0.06);
+    }
+    .block h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--navy-dark);
+    }
+    .block ul {
+      margin: 0 0 6px;
+      padding-left: 18px;
+      color: #2b3a56;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .block ul li { margin-bottom: 4px; }
+    .block .title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 4px;
+    }
+    .footer-tag {
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      background: var(--navy);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .decor-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e8f0ff, #c5d9ff);
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .graph-section {
+      margin-top: 20px;
+      background: #ffffff;
+      border: 2px solid #d7e2ff;
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 10px 24px rgba(10,31,68,0.08);
+    }
+    .graph-section h3 {
+      margin: 0 0 10px;
+      color: var(--navy-dark);
+      font-size: 20px;
+    }
+    .graphs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .graph-card {
+      background: #f8fbff;
+      border: 1px solid #d7e2ff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      position: relative;
+      overflow: hidden;
+      min-height: 140px;
+    }
+    .graph-card h4 {
+      margin: 0 0 6px;
+      color: #203256;
+      font-size: 14px;
+    }
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 90px;
+      margin-top: 8px;
+    }
+    .bar {
+      flex: 1;
+      background: linear-gradient(180deg, #2f8de4, #0f4b94);
+      border-radius: 6px 6px 3px 3px;
+    }
+    .bar:nth-child(2) { height: 65%; }
+    .bar:nth-child(3) { height: 82%; }
+    .bar:nth-child(4) { height: 48%; }
+    .bar:nth-child(5) { height: 70%; }
+    .bar:nth-child(6) { height: 90%; }
+    .donut {
+      width: 110px;
+      height: 110px;
+      margin: 4px auto 0;
+      border-radius: 50%;
+      background: conic-gradient(#124d9b 0 35%, #2f8de4 35% 60%, #d6ac32 60% 80%, #efd47b 80% 100%);
+      position: relative;
+    }
+    .donut:after {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      background: #f6f9ff;
+      border-radius: 50%;
+    }
+    .area {
+      position: absolute;
+      bottom: 14px;
+      left: 8px;
+      right: 8px;
+      height: 72px;
+      background: linear-gradient(180deg, rgba(47,141,228,0.35) 0%, rgba(47,141,228,0.06) 70%, rgba(47,141,228,0) 100%);
+      clip-path: polygon(0% 70%, 12% 55%, 25% 65%, 40% 40%, 55% 50%, 70% 30%, 85% 42%, 100% 20%, 100% 100%, 0 100%);
+      border: 1px solid rgba(47,141,228,0.5);
+      border-radius: 6px;
+    }
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #203256;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #1d5fbf;
+    }
+    .dot.alt { background: #c89b2c; }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="top-bar">
+      <div class="logo-left">
+        <div class="crest"></div>
+        <div>BANQUE MISR</div>
+      </div>
+      <div class="logo-right">
+        <div class="wave"></div>
+      </div>
+    </div>
+
+    <h1><strong>The Scale Engine</strong><br>Bank Misr Startup Strategy</h1>
+    <div class="info-strip">
+      Managerial Accounting - Dr Yasmin Mamdouh Abdelhameed<br>
+      Prepared by : Bareaa Joudi, Haya Zaher, Mariam Gohar, Perry Elnakib, and Salma Eldeeb
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="item">
+          <h3>01 Flexible Credit Facilities</h3>
+          <p>Non-dilutive financing tailored for growth-stage startups: revenue-based loans, invoice financing, revolving credit, and trade finance.</p>
+        </div>
+        <div class="item">
+          <h3>02 Venture Debt</h3>
+          <p>Medium-term runway financing for VC-backed startups—no founder dilution, lower cash pressure, and smarter risk-sharing models.</p>
+        </div>
+        <div class="item">
+          <h3>03 Smart Digital Banking</h3>
+          <p>Multi-currency accounts, corporate cards, automated financial tools, and fast payments—everything in one unified platform.</p>
+        </div>
+        <div class="item">
+          <h3>04 Open Banking API Platform</h3>
+          <p>Startups can integrate payments, collections, and treasury automation directly into their products—making BM the default bank for developers.</p>
+        </div>
+        <div class="item">
+          <h3>05 BM Startup Hub</h3>
+          <p>Curated investor matchmaking, corporate partnerships, pilots, roundtables, and a pipeline of high-potential startups.</p>
+        </div>
+        <div class="item" style="margin-bottom:0;">
+          <h3>06 Startup Support Program</h3>
+          <p>Accelerator, training, mentorship, pitch days, and BM-backed PoC opportunities.</p>
+        </div>
+      </div>
+
+      <div class="right-blocks">
+        <div class="block">
+          <div class="title">Market Gap & Opportunity</div>
+          <div class="decor-icon">⚙</div>
+          <div class="title" style="font-size:17px;">Why Startups Struggle With Banks:</div>
+          <ul>
+            <li>Heavy collateral requirements</li>
+            <li>No venture-debt options</li>
+            <li>Limited advisory support</li>
+            <li>Traditional SME loans only</li>
+          </ul>
+          <div class="title" style="font-size:17px;">Opportunity for Banque Misr:</div>
+          <ul>
+            <li>First-mover advantage</li>
+            <li>Startup-friendly credit models</li>
+            <li>Strong presence + national network</li>
+            <li>Ability to become ecosystem leader</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="decor-icon">🚀</div>
+          <div class="title">Startup Qualifications:</div>
+          <ul>
+            <li>VC-backed startups (Seed–Series B)</li>
+            <li>2+ years of operations OR strong recurring revenue</li>
+            <li>Tech-enabled, scalable business models</li>
+          </ul>
+        </div>
+
+        <div class="block" style="background:#fdf5e6;border-color:#f1d8a0;">
+          <div class="decor-icon" style="background:linear-gradient(135deg,#ffe9b3,#c89b2c);color:#1f1f1f;">◎</div>
+          <div class="title" style="color:#1f1f1f;">Position BM as Egypt’s #1 Startup Bank</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="graph-section">
+      <h3>PowerBI Dashboards</h3>
+      <div class="graphs">
+        <div class="graph-card">
+          <h4>Loan Book Growth</h4>
+          <div class="bars">
+            <div class="bar" style="height:60%;"></div>
+            <div class="bar" style="height:72%;"></div>
+            <div class="bar" style="height:85%;"></div>
+            <div class="bar" style="height:78%;"></div>
+            <div class="bar" style="height:92%;"></div>
+          </div>
+        </div>
+        <div class="graph-card">
+          <h4>VC-Backed Pipeline Mix</h4>
+          <div class="donut"></div>
+          <div class="legend">
+            <span><span class="dot"></span> Series A</span>
+            <span><span class="dot alt"></span> Series B</span>
+            <span><span class="dot" style="background:#2f8de4;"></span> Seed</span>
+            <span><span class="dot" style="background:#efd47b;"></span> Growth</span>
+          </div>
+        </div>
+        <div class="graph-card">
+          <h4>Utilization vs Defaults</h4>
+          <div class="area"></div>
+          <div class="legend">
+            <span><span class="dot"></span> Utilization</span>
+            <span><span class="dot alt"></span> Defaults</span>
+          </div>
+        </div>
+        <div class="graph-card">
+          <h4>Revenue Mix (Fees vs Interest)</h4>
+          <div class="bars">
+            <div class="bar" style="background:linear-gradient(180deg,#d6ac32,#8a6a1c);height:70%;"></div>
+            <div class="bar" style="height:55%;"></div>
+            <div class="bar" style="background:linear-gradient(180deg,#d6ac32,#8a6a1c);height:80%;"></div>
+            <div class="bar" style="height:65%;"></div>
+          </div>
+          <div class="legend">
+            <span><span class="dot"></span> Interest</span>
+            <span><span class="dot alt"></span> Fees</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-tag">Managerial Accounting- Fall 2025</div>
+  </div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,259 +7,155 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     :root {
-      --bg: #06111f;
-      --panel: rgba(13, 29, 48, 0.75);
-      --accent: #efb10b;
-      --accent-soft: #ffd766;
-      --muted: #c9d3e7;
-      --text: #eef3fb;
-      --pillars: #0f243d;
-      --success: #3dd598;
-      --warn: #f45d22;
+      --navy: #0d1b2f;
+      --mid: #1f4c7f;
+      --gold: #d4af37;
+      --gold-soft: #f3d876;
+      --text: #0c1526;
+      --muted: #4f5d75;
+      --panel: #ffffff;
+      --bg: #f6f8fc;
+      --border: rgba(13,27,47,0.08);
+      --shadow-soft: 0 14px 45px rgba(13,27,47,0.1);
+      --shadow-pill: 0 6px 22px rgba(13,27,47,0.08);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: radial-gradient(1200px at 20% 10%, rgba(239,177,11,0.14), transparent 45%),
-                  radial-gradient(900px at 80% 0%, rgba(61,213,152,0.18), transparent 40%),
-                  linear-gradient(160deg, #08162a 0%, #050b16 100%);
+      background: linear-gradient(135deg, #f6f8fc 0%, #eef3fb 55%, #f6f8fc 100%);
       color: var(--text);
       font-family: 'Space Grotesk', 'Source Sans Pro', sans-serif;
       line-height: 1.6;
       padding: 0 18px 48px;
     }
     a { color: inherit; }
-    .page {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    header {
-      padding: 48px 0 18px;
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-    @media (max-width: 900px) {
-      header {
-        grid-template-columns: 1fr;
-      }
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      background: rgba(239,177,11,0.14);
-      border: 1px solid rgba(239,177,11,0.24);
-      border-radius: 999px;
-      color: var(--accent-soft);
-      font-weight: 600;
-      letter-spacing: 0.2px;
-      font-size: 13px;
-    }
-    h1 {
-      margin: 12px 0 6px;
-      font-size: clamp(32px, 4vw, 46px);
-      letter-spacing: -0.6px;
-      line-height: 1.1;
-    }
-    .subtle {
-      color: var(--muted);
-      font-size: 15px;
-    }
-    .hero-card {
-      background: var(--panel);
-      border: 1px solid rgba(255,255,255,0.06);
-      padding: 20px;
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
-      display: grid;
-      gap: 14px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-    .metric {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.06);
-      padding: 14px;
-      border-radius: 12px;
-    }
-    .metric strong { display: block; font-size: 20px; color: var(--accent-soft); }
+    .page { max-width: 1180px; margin: 0 auto; }
+    .accent-strip { height: 12px; background: linear-gradient(90deg, var(--navy) 0%, var(--mid) 55%, var(--gold) 100%); border-radius: 0 0 16px 16px; margin: 0 -18px 24px; box-shadow: var(--shadow-soft); }
+    header.hero { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; padding: 16px 0 8px; }
+    @media (max-width: 960px) { header.hero { grid-template-columns: 1fr; } }
+    .logo-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logo-primary { height: 118px; width: auto; display: block; background: none; padding: 0; border: none; filter: drop-shadow(0 10px 24px rgba(13,27,47,0.12)); }
+    .logo-secondary { height: 72px; width: auto; display: block; background: none; padding: 0; border: none; filter: drop-shadow(0 10px 24px rgba(13,27,47,0.12)); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; background: rgba(31,76,127,0.12); border: 1px solid rgba(31,76,127,0.2); border-radius: 12px; color: var(--navy); font-weight: 700; letter-spacing: 0.2px; font-size: 13px; box-shadow: var(--shadow-pill); }
+    h1 { margin: 10px 0 10px; font-size: clamp(34px, 4.2vw, 48px); letter-spacing: -0.6px; line-height: 1.08; color: var(--navy); }
+    .lead { font-size: 17px; color: var(--muted); margin: 4px 0 10px; max-width: 880px; }
+    .meta { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+    .metric-card { background: var(--navy); color: #f7f9ff; border-radius: 12px; padding: 14px; border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow-pill); }
+    .metric-card strong { display: block; font-size: 22px; color: var(--gold-soft); }
+    .hero-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow-soft); display: grid; gap: 12px; }
+    .card-title { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 16px; }
+    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; color: var(--muted); }
+    .checklist li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+    .check-icon { color: var(--gold); margin-top: 3px; }
     section { margin-top: 40px; }
-    h2 {
-      margin: 0 0 10px;
-      font-size: 26px;
-      letter-spacing: -0.3px;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      align-items: start;
-    }
-    .list {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-    }
+    .section-title { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+    .grid-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: start; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow-soft); }
+    .list { margin: 0; padding-left: 18px; color: var(--muted); }
     .list li { margin-bottom: 8px; }
-    .table-wrap {
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    th, td {
-      padding: 12px 10px;
-      text-align: left;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    th { color: var(--accent-soft); font-weight: 700; }
-    tr:hover td { background: rgba(255,255,255,0.02); }
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .pillar {
-      background: var(--pillars);
-      border-radius: 14px;
-      padding: 16px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .pillar h3 { margin: 0 0 8px; font-size: 17px; }
-    .tag {
-      display: inline-block;
-      padding: 4px 9px;
-      border-radius: 10px;
-      font-size: 12px;
-      margin-bottom: 6px;
-      background: rgba(239,177,11,0.15);
-      border: 1px solid rgba(239,177,11,0.25);
-      color: var(--accent-soft);
-    }
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .time-card {
-      background: var(--panel);
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.05);
-    }
-    .time-card h4 { margin: 0 0 6px; font-size: 16px; color: var(--accent-soft); }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .chip {
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .stack {
-      display: grid;
-      gap: 12px;
-    }
-    .mini-title {
-      font-size: 13px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .cta {
-      margin-top: 36px;
-      padding: 18px;
-      border-radius: 16px;
-      background: linear-gradient(120deg, rgba(239,177,11,0.35), rgba(61,213,152,0.25));
-      color: #0a120f;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .cta span { color: #0a120f; }
-    .serif { font-family: 'Source Serif 4', serif; font-size: 17px; color: #f7f1e8; }
-    .logo-strip {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-    }
-    .logo-strip img {
-      height: 54px;
-      width: auto;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 12px;
-      padding: 8px;
+    .table-wrap { overflow-x: auto; box-shadow: var(--shadow-soft); border-radius: 14px; border: 1px solid var(--border); background: var(--panel); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--navy); font-weight: 700; background: rgba(13,27,47,0.04); }
+    tr:hover td { background: rgba(13,27,47,0.03); }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .pillar { background: var(--navy); color: #e7edf8; border-radius: 14px; padding: 16px; border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); display: grid; gap: 10px; }
+    .pillar h3 { margin: 0; font-size: 17px; color: var(--gold-soft); display: flex; align-items: center; gap: 8px; }
+    .pillar .tag { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 10px; font-size: 12px; background: rgba(212,175,55,0.18); border: 1px solid rgba(212,175,55,0.3); color: var(--gold-soft); }
+    .pillar ul { margin: 0; padding-left: 18px; color: #d6e2f5; }
+    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .time-card { background: var(--panel); padding: 14px; border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); display: grid; gap: 8px; }
+    .time-card h4 { margin: 0; font-size: 16px; color: var(--navy); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .chip { padding: 6px 10px; border-radius: 999px; background: rgba(13,27,47,0.08); font-size: 12px; color: var(--muted); }
+    .stack { display: grid; gap: 12px; }
+    .mini-title { font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); }
+    .cta { margin-top: 42px; padding: 18px; border-radius: 14px; background: linear-gradient(120deg, rgba(212,175,55,0.5), rgba(31,76,127,0.4)); color: var(--navy); font-weight: 700; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-soft); }
+    .cta span { color: var(--navy); }
+    .serif { font-family: 'Source Serif 4', serif; font-size: 17px; color: var(--navy); }
+    .dash-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-soft); display: grid; gap: 16px; }
+    .dash-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .dash-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+    .scroll-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .chart-card { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-soft); display: grid; gap: 8px; scroll-snap-align: start; min-height: 320px; }
+    .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--navy); font-weight: 700; font-size: 15px; }
+    .chart-note { font-size: 12px; color: var(--muted); }
+    .chart-canvas { width: 100%; height: 260px; }
+    .bi-iframe { width: 100%; border: 1px solid var(--border); border-radius: 14px; min-height: 420px; box-shadow: var(--shadow-soft); background: #f9fbff; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.4); color: var(--navy); font-weight: 700; }
+    .download-link { text-decoration: none; background: var(--gold); color: var(--navy); padding: 10px 14px; border-radius: 10px; font-weight: 700; box-shadow: var(--shadow-pill); display: inline-flex; align-items: center; gap: 8px; }
+    .download-link:hover { filter: brightness(0.95); }
+    .bi-scroll { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(340px, 420px); gap: 16px; overflow-x: auto; padding: 6px 4px 10px; scroll-snap-type: x mandatory; }
+    .bi-scroll::-webkit-scrollbar { height: 10px; }
+    .bi-scroll::-webkit-scrollbar-thumb { background: rgba(13,27,47,0.2); border-radius: 999px; }
+    @media (max-width: 720px) {
+      body { padding: 0 12px 36px; }
+      .accent-strip { margin: 0 -12px 20px; }
+      .dash-header { flex-direction: column; align-items: flex-start; }
+      .bi-iframe { min-height: 360px; }
+      .chart-card { min-height: 280px; }
+      .bi-scroll { grid-auto-columns: minmax(260px, 1fr); }
+      header.hero { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="page">
-    <header>
-      <div>
-        <div class="badge">Managerial Accounting - Banque Misr Startup Banking</div>
+    <div class="accent-strip"></div>
+    <header class="hero">
+      <div class="hero-left">
+        <div class="logo-group">
+          <img class="logo-primary" src="bank misr.png" alt="Banque Misr logo">
+          <img class="logo-secondary" src="brand.png" alt="Scale Engine logo">
+        </div>
+        <div class="eyebrow"><i class="fa-solid fa-briefcase"></i> Managerial Accounting - Banque Misr Startup Banking</div>
         <h1>Startup Banking Blueprint for Banque Misr</h1>
-        <div class="subtle">Prepared by Bareaa Joudi - Haya Zaher - Mariam Gohar - Perry Elnakib - Salma Eldeeb - Dr. Yasmin Mamdouh Abdelhameed</div>
+        <p class="lead serif">Egypt's startup ecosystem is the largest in MENA, yet growth-stage companies lack bankable credit and tailored services. This blueprint positions Banque Misr as the leading partner for fast-growing startups.</p>
+        <div class="meta"><i class="fa-solid fa-user-group"></i> Prepared by Bareaa Joudi - Haya Zaher - Mariam Gohar - Perry Elnakib - Salma Eldeeb - Dr. Yasmin Mamdouh Abdelhameed</div>
+        <div class="hero-stats">
+          <div class="metric-card"><strong>+130%</strong> YoY VC & debt funding in early 2025 (~$228M)</div>
+          <div class="metric-card"><strong>1,000+</strong> Egyptian venture-backed companies with scaling needs</div>
+          <div class="metric-card"><strong>50-100</strong> Target startup clients in first 18 months</div>
+        </div>
       </div>
       <div class="hero-card">
-        <div class="logo-strip">
-          <img src="bank misr.png" alt="Banque Misr logo">
-          <img src="brand.png" alt="Scale Engine logo">
-        </div>
-        <div class="serif">Egypt's startup ecosystem is the largest in MENA, yet growth-stage companies lack bankable credit and tailored services. This blueprint positions Banque Misr as the leading partner for fast-growing startups.</div>
-        <div class="grid-3">
-          <div class="metric"><strong>+130%</strong> YoY VC & debt funding in early 2025 (~$228M)</div>
-          <div class="metric"><strong>1,000+</strong> Egyptian venture-backed companies with scaling needs</div>
-          <div class="metric"><strong>50-100</strong> Target startup clients in first 18 months</div>
-        </div>
+        <div class="card-title"><i class="fa-solid fa-lightbulb"></i> Opportunity for Banque Misr</div>
+        <ul class="checklist">
+          <li><span class="check-icon"><i class="fa-solid fa-check-circle"></i></span><span>First mover in revenue-based and venture debt lending in Egypt.</span></li>
+          <li><span class="check-icon"><i class="fa-solid fa-check-circle"></i></span><span>National footprint + regulatory familiarity unlocks sticky relationships.</span></li>
+          <li><span class="check-icon"><i class="fa-solid fa-check-circle"></i></span><span>API-led platform and ecosystem hub create strong lock-in.</span></li>
+          <li><span class="check-icon"><i class="fa-solid fa-check-circle"></i></span><span>One-stop banking + payments + FX with licensed scale and trust.</span></li>
+        </ul>
       </div>
     </header>
 
-    <section class="two-col">
-      <div class="card">
-        <h2>Problem & Market Size</h2>
-        <ul class="list">
-          <li>Heavy collateral, thin credit histories, and slow underwriting stall growth-stage startups.</li>
-          <li>Egypt hosts ~33% of MENA tech startups; hundreds are Series A/B seeking scale capital.</li>
-          <li>~1,000 funded companies to date with billions raised; dozens to hundreds in immediate need of flexible banking.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2>Opportunity for Banque Misr</h2>
-        <ul class="list">
-          <li>First mover in revenue-based and venture debt lending in Egypt.</li>
-          <li>National footprint + regulatory familiarity + corporate network unlock sticky relationships.</li>
-          <li>API-led platform + ecosystem hub = strong lock-in and early access to high-potential firms.</li>
-        </ul>
+    <section>
+      <div class="section-title"><i class="fa-solid fa-circle-info"></i> Problem & Market Size</div>
+      <div class="grid-two">
+        <div class="card">
+          <ul class="list">
+            <li>Heavy collateral, thin credit histories, and slow underwriting stall growth-stage startups.</li>
+            <li>Egypt hosts ~33% of MENA tech startups; hundreds are Series A/B seeking scale capital.</li>
+            <li>~1,000 funded companies to date with billions raised; dozens to hundreds in immediate need of flexible banking.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="section-title" style="font-size:18px; margin-bottom:8px;"><i class="fa-solid fa-bullseye"></i> Market Gap & Positioning</div>
+          <ul class="list">
+            <li>Flexible credit, venture debt, and digital-first onboarding are scarce locally.</li>
+            <li>Partnership-led ecosystem hub differentiates versus traditional SME lenders.</li>
+            <li>API access and treasury tools become sticky for tech-enabled businesses.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Competitive Landscape</h2>
+    <section>
+      <div class="section-title"><i class="fa-solid fa-scale-balanced"></i> Competitive Landscape</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -301,56 +197,56 @@
     </section>
 
     <section>
-      <h2>Strategy Pillars</h2>
+      <div class="section-title"><i class="fa-solid fa-diagram-project"></i> Strategy Pillars</div>
       <div class="pillars">
         <div class="pillar">
-          <div class="tag">01 · Flexible Credit Facilities</div>
+          <div class="tag"><i class="fa-solid fa-1"></i> Flexible Credit Facilities</div>
           <p>Revolving credit, invoice factoring (~80% advance), inventory & trade finance, and revenue-based loans tied to performance.</p>
-          <ul class="list">
+          <ul>
             <li>Signal-based limits using VC backing or 2+ years of revenue.</li>
-            <li>Adaptive covenants (minimum revenue triggers) and 3rd-party guarantees (CBE, sponsors).</li>
-            <li>Interest benchmarked to CIRR + margin; 1-2% origination; optional sponsor guarantees instead of personal guarantees.</li>
+            <li>Adaptive covenants and 3rd-party guarantees.</li>
+            <li>Interest benchmarked to CIRR + margin; 1-2% origination; optional sponsor guarantees.</li>
           </ul>
         </div>
         <div class="pillar">
-          <div class="tag">02 · Tailored Venture Debt</div>
-          <p>3-5 year medium-term loans in EGP only, with early interest-only period and annual step-down of 0.3% after year 3; optional small equity warrants (1-5%) for upside.</p>
-          <ul class="list">
+          <div class="tag"><i class="fa-solid fa-2"></i> Tailored Venture Debt</div>
+          <p>3-5 year medium-term loans in EGP only, with early interest-only period and annual step-down of 0.3% after year 3; optional small equity warrants (1-5%).</p>
+          <ul>
             <li>Co-lend with reputable VCs; cap at ~25% of last equity round.</li>
             <li>No personal guarantees; requires clean cap table and credible investors.</li>
             <li>Convertible-on-default option to protect downside.</li>
           </ul>
         </div>
         <div class="pillar">
-          <div class="tag">03 · Banking Services Platform</div>
+          <div class="tag"><i class="fa-solid fa-3"></i> Banking Services Platform</div>
           <p>Digital-first accounts, corporate cards with controls, multi-currency wallets, sweep accounts, invoicing, payroll, bill pay, and seamless FX wires.</p>
-          <ul class="list">
+          <ul>
             <li>Low/no basic fees; FX margin on transfers; interchange on cards.</li>
             <li>Premium bundles and faster credit decisioning for startups.</li>
             <li>AI monitoring to flag irregular activity; soft limits pre-KYC completion.</li>
           </ul>
         </div>
         <div class="pillar">
-          <div class="tag">04 · Open Banking APIs</div>
+          <div class="tag"><i class="fa-solid fa-4"></i> Open Banking APIs</div>
           <p>Developer-first platform: balances, transactions, payments initiation, virtual accounts, FX, webhooks; OAuth2, token auth, IP allowlisting, and full sandbox.</p>
-          <ul class="list">
+          <ul>
             <li>SDKs (Python, Node.js, Java) with tutorials and mock data.</li>
             <li>Usage-based pricing and premium tiers; throttling and AI fraud detection.</li>
             <li>Pre-built integrations to accounting, payroll, billing, and ERP tools.</li>
           </ul>
         </div>
         <div class="pillar">
-          <div class="tag">05 · BM Startup Hub</div>
+          <div class="tag"><i class="fa-solid fa-5"></i> BM Startup Hub</div>
           <p>Curated matchmaking with VCs and corporates, pilot/PoC orchestration, and high-signal events (roundtables, demo days, founder dinners, challenges).</p>
-          <ul class="list">
+          <ul>
             <li>Pipeline for lending and venture debt; differentiated brand vs. CIB/QNB/NBE.</li>
             <li>Corporate pilots create revenue for startups and insight for BM.</li>
           </ul>
         </div>
         <div class="pillar">
-          <div class="tag">06 · Startup Support Program</div>
+          <div class="tag"><i class="fa-solid fa-6"></i> Startup Support Program</div>
           <p>Annual accelerator: pitch days, hackathons, training, mentorship from BM execs, and milestone-based convertible notes or grants; optional small equity stakes.</p>
-          <ul class="list">
+          <ul>
             <li>5-10 startups per cohort; quarterly reviews; co-invest with DFIs/VCs.</li>
             <li>Focus on fundraising readiness, regulatory training, and BM pilots.</li>
           </ul>
@@ -358,10 +254,10 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2>Internal Organization</h2>
-      <div class="two-col">
-        <div class="stack">
+    <section>
+      <div class="section-title"><i class="fa-solid fa-sitemap"></i> Internal Organization</div>
+      <div class="grid-two">
+        <div class="card stack">
           <div class="mini-title">Core Units</div>
           <ul class="list">
             <li><strong>Retail Banking:</strong> Product terms, pricing, onboarding, branch readiness.</li>
@@ -370,7 +266,7 @@
             <li><strong>IT & Digital:</strong> Onboarding app, API gateway, cybersecurity, data pipelines.</li>
           </ul>
         </div>
-        <div class="stack">
+        <div class="card stack">
           <div class="mini-title">Support Units</div>
           <ul class="list">
             <li><strong>Compliance & Legal:</strong> KYC/AML, PDPL alignment, venture debt contracts.</li>
@@ -382,8 +278,8 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2>Activity-Based Costing (Illustrative)</h2>
+    <section>
+      <div class="section-title"><i class="fa-solid fa-table"></i> Activity-Based Costing (Illustrative)</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -480,13 +376,13 @@
           </tbody>
         </table>
       </div>
-      <p class="subtle">Allocation ideas: IT by transaction/API volume; Compliance by KYC cases; HR/Admin by staff days; review drivers each quarter to reflect cost causation.</p>
+      <p class="serif" style="margin-top:10px;">Allocation ideas: IT by transaction/API volume; Compliance by KYC cases; HR/Admin by staff days; review drivers each quarter to reflect cost causation.</p>
     </section>
 
-    <section class="card">
-      <h2>Scaling Model & Breakeven</h2>
-      <div class="two-col">
-        <div class="stack">
+    <section>
+      <div class="section-title"><i class="fa-solid fa-chart-line"></i> Scaling Model & Breakeven</div>
+      <div class="grid-two">
+        <div class="card stack">
           <div class="mini-title">Revenue & Contribution</div>
           <ul class="list">
             <li>Y1 loan book ~250M EGP (50 startups x 5M limit x 50% use) = ~25M EGP interest at 10%.</li>
@@ -494,7 +390,7 @@
             <li>Contribution per startup ~100-125k EGP after variable costs; sensitivity to default and utilization.</li>
           </ul>
         </div>
-        <div class="stack">
+        <div class="card stack">
           <div class="mini-title">Breakeven Check</div>
           <ul class="list">
             <li>Fixed costs ~10M EGP; breakeven around 80-100 startups at current contribution.</li>
@@ -505,11 +401,11 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2>18-Month Roadmap</h2>
+    <section>
+      <div class="section-title"><i class="fa-solid fa-flag"></i> 18-Month Roadmap</div>
       <div class="timeline">
         <div class="time-card">
-          <h4>Phase 1 · 0-6 months</h4>
+          <h4>Phase 1 - 0-6 months</h4>
           <div class="mini-title">Planning & Pilot</div>
           <ul class="list">
             <li>Form cross-functional taskforce; allocate budget.</li>
@@ -523,7 +419,7 @@
           </div>
         </div>
         <div class="time-card">
-          <h4>Phase 2 · 6-12 months</h4>
+          <h4>Phase 2 - 6-12 months</h4>
           <div class="mini-title">Pilot Expansion</div>
           <ul class="list">
             <li>Launch "Startup Banking Suite": tiered credit + venture debt.</li>
@@ -537,7 +433,7 @@
           </div>
         </div>
         <div class="time-card">
-          <h4>Phase 3 · 12-18 months</h4>
+          <h4>Phase 3 - 12-18 months</h4>
           <div class="mini-title">Scale & Optimize</div>
           <ul class="list">
             <li>Refine risk models with live data; adjust loss provisions.</li>
@@ -553,10 +449,146 @@
       </div>
     </section>
 
+    <section>
+      <div class="section-title"><i class="fa-solid fa-chart-pie"></i> Power BI Dashboard</div>
+      <div class="dash-wrap">
+        <div class="dash-header">
+          <div class="pill"><i class="fa-solid fa-database"></i> POWERBI1 (1).pbix</div>
+          <div class="scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> Scroll sideways to view every chart</div>
+        </div>
+        <iframe id="bi-embed-frame" class="bi-iframe" title="Power BI embed frame" allowfullscreen sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <div class="dash-meta">
+          <span><i class="fa-solid fa-chart-column"></i> Live charts rendered below for quick review</span>
+          <span><i class="fa-solid fa-mouse"></i> Drag horizontally to pick a card</span>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head"><span><i class="fa-solid fa-clone"></i> Second Power BI report</span><span class="chart-note">Loaded automatically</span></div>
+        <iframe id="bi-embed-frame-2" class="bi-iframe" title="Power BI secondary embed" allowfullscreen sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+      </div>
+      <div class="bi-scroll" aria-label="Dashboard charts carousel">
+        <div class="chart-card">
+          <div class="chart-head"><span><i class="fa-solid fa-circle-notch"></i> Cost by Type (Y1)</span><span class="chart-note">Breaks down direct vs indirect</span></div>
+          <canvas id="chart-type" class="chart-canvas"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head"><span><i class="fa-solid fa-chart-line"></i> Revenue vs Cost (Est.)</span><span class="chart-note">Based on scaling model</span></div>
+          <canvas id="chart-revenue" class="chart-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
     <section class="cta">
-      <div>Make Banque Misr Egypt's default bank for high-growth startups.</div>
+      <div><i class="fa-solid fa-rocket"></i> Make Banque Misr Egypt's default bank for high-growth startups.</div>
       <span>Next moves: lock pilot cohort, finalize credit playbooks, ship API sandbox, and announce BM Startup Hub.</span>
     </section>
   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const fmtCurrency = (num) => num.toLocaleString('en-US');
+    const abcActivities = [
+      { activity: 'Digital Onboarding Development', type: 'Direct', nature: 'Fixed', y1: 10000000, y2: 2000000 },
+      { activity: 'KYC/Compliance per account', type: 'Direct', nature: 'Variable', y1: 250000, y2: 500000 },
+      { activity: 'Credit Underwriting per loan', type: 'Direct', nature: 'Variable', y1: 1500000, y2: 3000000 },
+      { activity: 'Relationship Management', type: 'Direct', nature: 'Mixed', y1: 2200000, y2: 3800000 },
+      { activity: 'Customer Support', type: 'Direct', nature: 'Variable', y1: 500000, y2: 1000000 },
+      { activity: 'Marketing & Events', type: 'Indirect', nature: 'Mixed', y1: 1000000, y2: 1200000 },
+      { activity: 'Ecosystem Partnerships', type: 'Indirect', nature: 'Mixed', y1: 500000, y2: 600000 },
+      { activity: 'IT Maintenance & Hosting', type: 'Indirect', nature: 'Mixed', y1: 2000000, y2: 2500000 },
+      { activity: 'Training & HR', type: 'Indirect', nature: 'Mixed', y1: 200000, y2: 300000 }
+    ];
+
+    const colorScale = {
+      Direct: '#1f4c7f',
+      Indirect: '#d4af37',
+      Fixed: '#0d1b2f',
+      Variable: '#1f4c7f',
+      Mixed: '#f3d876',
+      revenue: '#1f4c7f',
+      fixedCost: '#d4af37',
+      variableCost: '#4f5d75'
+    };
+
+    function sumBy(items, key, field) {
+      return items.reduce((acc, item) => {
+        const bucket = item[key];
+        acc[bucket] = (acc[bucket] || 0) + item[field];
+        return acc;
+      }, {});
+    }
+
+    // Chart 1: Cost by Type (Y1)
+    (function () {
+      const ctx = document.getElementById('chart-type');
+      if (!ctx) return;
+      const totals = sumBy(abcActivities, 'type', 'y1');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(totals),
+          datasets: [{
+            data: Object.values(totals),
+            backgroundColor: Object.keys(totals).map(t => colorScale[t] || '#1f4c7f')
+          }]
+        },
+        options: {
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: { callbacks: { label: ctx => `${ctx.label}: ${fmtCurrency(ctx.raw)} EGP` } }
+          },
+          cutout: '52%'
+        }
+      });
+    }());
+
+    // Chart 2: Revenue vs Cost (estimates)
+    (function () {
+      const ctx = document.getElementById('chart-revenue');
+      if (!ctx) return;
+      const mixedSplit = 0.5;
+      const fixedItems = abcActivities.filter(a => a.nature.toLowerCase().includes('fixed'));
+      const variableItems = abcActivities.filter(a => a.nature.toLowerCase() === 'variable');
+      const mixedItems = abcActivities.filter(a => a.nature.toLowerCase() === 'mixed');
+      const y1Fixed = fixedItems.reduce((s, a) => s + a.y1, 0) + mixedItems.reduce((s, a) => s + a.y1 * mixedSplit, 0);
+      const y2Fixed = fixedItems.reduce((s, a) => s + a.y2, 0) + mixedItems.reduce((s, a) => s + a.y2 * mixedSplit, 0);
+      const y1Var = variableItems.reduce((s, a) => s + a.y1, 0) + mixedItems.reduce((s, a) => s + a.y1 * mixedSplit, 0);
+      const y2Var = variableItems.reduce((s, a) => s + a.y2, 0) + mixedItems.reduce((s, a) => s + a.y2 * mixedSplit, 0);
+
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Year 1', 'Year 2'],
+          datasets: [
+            { label: 'Revenue (est.)', data: [25000000, 50000000], borderColor: colorScale.revenue, backgroundColor: colorScale.revenue, tension: 0.25, fill: false },
+            { label: 'Fixed Cost (est.)', data: [y1Fixed, y2Fixed], borderColor: colorScale.fixedCost, backgroundColor: colorScale.fixedCost, tension: 0.25, fill: false },
+            { label: 'Variable Cost (est.)', data: [y1Var, y2Var], borderColor: colorScale.variableCost, backgroundColor: colorScale.variableCost, tension: 0.25, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${fmtCurrency(ctx.raw)} EGP` } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { callback: v => `${v / 1_000_000}M` } }
+          }
+        }
+      });
+    }());
+
+    // Embed handling
+    (function () {
+      const defaultLink = 'https://app.powerbi.com/reportEmbed?reportId=f3b63ac7-43ad-4633-b732-f0e73fa963c8&autoAuth=true&ctid=c7ba5b1a-41b6-43e9-a120-6ff654ada137';
+      const defaultLink2 = 'https://app.powerbi.com/reportEmbed?reportId=3c6cc7ee-6961-427f-a7b0-5ab40153dff8&autoAuth=true&ctid=c7ba5b1a-41b6-43e9-a120-6ff654ada137';
+      const frame = document.getElementById('bi-embed-frame');
+      const frame2 = document.getElementById('bi-embed-frame-2');
+      const initialLink = defaultLink;
+      if (frame && initialLink) frame.src = initialLink;
+      if (frame2) frame2.src = defaultLink2;
+    }());
+  </script>
 </body>
 </html>
+
