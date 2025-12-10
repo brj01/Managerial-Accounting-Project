@@ -33,6 +33,85 @@
     }
     a { color: inherit; }
     .page { max-width: 1180px; margin: 0 auto; }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      margin: 0 -18px 6px;
+      background: rgba(246, 248, 252, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(13,27,47,0.08);
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.2px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(13,27,47,0.04);
+    }
+    .nav-links {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      align-items: center;
+      overflow-x: auto;
+      padding: 6px 6px 6px 0;
+      scrollbar-width: thin;
+    }
+    .nav-links::-webkit-scrollbar { height: 6px; }
+    .nav-links::-webkit-scrollbar-thumb { background: rgba(13,27,47,0.18); border-radius: 999px; }
+    .nav-links a {
+      position: relative;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      background: rgba(13,27,47,0.02);
+    }
+    .nav-links a:hover {
+      border-color: rgba(13,27,47,0.08);
+      color: var(--navy);
+      background: rgba(13,27,47,0.05);
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 6px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--mid), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.15s ease;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(120deg, rgba(212,175,55,0.95), rgba(31,76,127,0.85));
+      color: var(--navy);
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: var(--shadow-pill);
+      border: 1px solid rgba(13,27,47,0.06);
+      white-space: nowrap;
+    }
     .accent-strip { height: 12px; background: linear-gradient(90deg, var(--navy) 0%, var(--mid) 55%, var(--gold) 100%); border-radius: 0 0 16px 16px; margin: 0 -18px 24px; box-shadow: var(--shadow-soft); }
     header.hero { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; padding: 16px 0 8px; }
     @media (max-width: 960px) { header.hero { grid-template-columns: 1fr; } }
@@ -92,6 +171,16 @@
     .bi-scroll { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(340px, 420px); gap: 16px; overflow-x: auto; padding: 6px 4px 10px; scroll-snap-type: x mandatory; }
     .bi-scroll::-webkit-scrollbar { height: 10px; }
     .bi-scroll::-webkit-scrollbar-thumb { background: rgba(13,27,47,0.2); border-radius: 999px; }
+    .proto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .proto-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-soft); display: grid; gap: 10px; min-height: 180px; }
+    .proto-head { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 700; }
+    .proto-num { font-size: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(31,76,127,0.12); color: var(--navy); border: 1px solid rgba(13,27,47,0.08); }
+    .proto-icon { color: var(--mid); }
+    .proto-card p { margin: 0; color: var(--muted); }
+    .more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .more-card { text-decoration: none; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-soft); color: var(--navy); font-weight: 700; display: grid; gap: 6px; }
+    .more-card span { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .more-card:hover { border-color: rgba(31,76,127,0.2); transform: translateY(-2px); transition: all 0.15s ease; }
     @media (max-width: 720px) {
       body { padding: 0 12px 36px; }
       .accent-strip { margin: 0 -12px 20px; }
@@ -100,13 +189,28 @@
       .chart-card { min-height: 280px; }
       .bi-scroll { grid-auto-columns: minmax(260px, 1fr); }
       header.hero { grid-template-columns: 1fr; }
+      .top-nav { grid-template-columns: 1fr; gap: 8px; padding: 10px 12px; }
+      .nav-links { grid-auto-flow: row; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); overflow: visible; }
+      .nav-cta { width: 100%; text-align: center; }
     }
   </style>
 </head>
 <body>
   <div class="page">
+    <nav class="top-nav" aria-label="Primary">
+      <div class="nav-brand"><i class="fa-solid fa-tower-broadcast"></i> BM Startup Suite</div>
+      <div class="nav-links">
+        <a href="prototype-credit.html">Credit</a>
+        <a href="prototype-venture-debt.html">Venture Debt</a>
+        <a href="prototype-banking.html">Banking</a>
+        <a href="prototype-open-apis.html">APIs</a>
+        <a href="prototype-ecosystem.html">Ecosystem</a>
+        <a href="prototype-support.html">Support</a>
+      </div>
+      <a class="nav-cta" href="#cta">Talk to BM Team</a>
+    </nav>
     <div class="accent-strip"></div>
-    <header class="hero">
+    <header class="hero" id="top">
       <div class="hero-left">
         <div class="logo-group">
           <img class="logo-primary" src="bank misr.png" alt="Banque Misr logo">
@@ -133,7 +237,55 @@
       </div>
     </header>
 
-    <section>
+    <section id="prototypes">
+      <div class="section-title"><i class="fa-solid fa-layer-group"></i> Prototype Showcase</div>
+      <div class="proto-grid">
+        <div class="proto-card">
+          <div class="proto-head"><span class="proto-num">01</span> Flexible Credit Facilities <i class="fa-solid fa-briefcase proto-icon"></i></div>
+          <p>Non-dilutive growth capital via revolving lines, invoice factoring (~80% advance), inventory & trade finance, and revenue-based loans keyed to performance.</p>
+        </div>
+        <div class="proto-card">
+          <div class="proto-head"><span class="proto-num">02</span> Tailored Venture-Debt <i class="fa-solid fa-handshake proto-icon"></i></div>
+          <p>EGP-only 3–5 year loans with early interest-only, 0.3% annual rate step-down after year 3, optional small warrants, and co-lending with reputable VCs.</p>
+        </div>
+        <div class="proto-card">
+          <div class="proto-head"><span class="proto-num">03</span> Banking Services <i class="fa-solid fa-wallet proto-icon"></i></div>
+          <p>Unified platform for multi-currency accounts, corporate cards, sweeps, invoicing, bill pay, payroll, and integrated FX wires with real-time controls.</p>
+        </div>
+        <div class="proto-card">
+          <div class="proto-head"><span class="proto-num">04</span> Fully Digital Onboarding <i class="fa-solid fa-microchip proto-icon"></i></div>
+          <p>API-first KYC and payments rails; balances, transactions, payments initiation, virtual accounts, FX, and webhooks with OAuth2 and sandbox access.</p>
+        </div>
+        <div class="proto-card">
+          <div class="proto-head"><span class="proto-num">05</span> Ecosystem & Partnerships <i class="fa-solid fa-city proto-icon"></i></div>
+          <p>BM Startup Hub for curated VC/corporate matchmaking, pilots, and events, positioning BM as ecosystem orchestrator.</p>
+        </div>
+        <div class="proto-card">
+          <div class="proto-head"><span class="proto-num">06</span> Startup Support Program <i class="fa-solid fa-rocket proto-icon"></i></div>
+          <p>Annual accelerator with training, mentorship, milestone-based convertibles or grants, and BM pilot access for 5-10 high-signal startups.</p>
+        </div>
+      </div>
+      <div class="more-grid" style="margin-top:12px;">
+        <a class="more-card" href="prototype-credit.html"><div>Open Credit Prototype</div><span>Working capital & RBF simulator</span></a>
+        <a class="more-card" href="prototype-venture-debt.html"><div>Open Venture Debt Prototype</div><span>Runway/step-down calculator</span></a>
+        <a class="more-card" href="prototype-banking.html"><div>Open Banking Prototype</div><span>Balances, cards, FX, runway</span></a>
+        <a class="more-card" href="prototype-open-apis.html"><div>Open API Portal Prototype</div><span>Keys, SDKs, throttles</span></a>
+        <a class="more-card" href="prototype-ecosystem.html"><div>Open Ecosystem Prototype</div><span>Events, AI matches, resources</span></a>
+        <a class="more-card" href="prototype-support.html"><div>Open Support Prototype</div><span>Cohort budget & milestones</span></a>
+      </div>
+    </section>
+
+    <section id="slides">
+      <div class="section-title"><i class="fa-solid fa-border-all"></i> More Slides (quick access)</div>
+      <div class="more-grid">
+        <a class="more-card" href="#roadmap"><div>Timeline & Phases</div><span>0–18 month path with KPIs</span></a>
+        <a class="more-card" href="#organization"><div>Organization</div><span>Stakeholder swimlanes</span></a>
+        <a class="more-card" href="#costing"><div>ABC Costing</div><span>Drivers, fixed/variable view</span></a>
+        <a class="more-card" href="#scaling"><div>Breakeven & Scaling</div><span>Contribution and sensitivities</span></a>
+      </div>
+    </section>
+
+    <section id="problem">
       <div class="section-title"><i class="fa-solid fa-circle-info"></i> Problem & Market Size</div>
       <div class="grid-two">
         <div class="card">
@@ -154,7 +306,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="competitive">
       <div class="section-title"><i class="fa-solid fa-scale-balanced"></i> Competitive Landscape</div>
       <div class="table-wrap">
         <table>
@@ -196,7 +348,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="strategy">
       <div class="section-title"><i class="fa-solid fa-diagram-project"></i> Strategy Pillars</div>
       <div class="pillars">
         <div class="pillar">
@@ -254,7 +406,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="organization">
       <div class="section-title"><i class="fa-solid fa-sitemap"></i> Internal Organization</div>
       <div class="grid-two">
         <div class="card stack">
@@ -278,7 +430,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="costing">
       <div class="section-title"><i class="fa-solid fa-table"></i> Activity-Based Costing (Illustrative)</div>
       <div class="table-wrap">
         <table>
@@ -379,7 +531,7 @@
       <p class="serif" style="margin-top:10px;">Allocation ideas: IT by transaction/API volume; Compliance by KYC cases; HR/Admin by staff days; review drivers each quarter to reflect cost causation.</p>
     </section>
 
-    <section>
+    <section id="scaling">
       <div class="section-title"><i class="fa-solid fa-chart-line"></i> Scaling Model & Breakeven</div>
       <div class="grid-two">
         <div class="card stack">
@@ -401,7 +553,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="roadmap">
       <div class="section-title"><i class="fa-solid fa-flag"></i> 18-Month Roadmap</div>
       <div class="timeline">
         <div class="time-card">
@@ -449,7 +601,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="dashboard">
       <div class="section-title"><i class="fa-solid fa-chart-pie"></i> Power BI Dashboard</div>
       <div class="dash-wrap">
         <div class="dash-header">
@@ -478,7 +630,7 @@
       </div>
     </section>
 
-    <section class="cta">
+    <section class="cta" id="cta">
       <div><i class="fa-solid fa-rocket"></i> Make Banque Misr Egypt's default bank for high-growth startups.</div>
       <span>Next moves: lock pilot cohort, finalize credit playbooks, ship API sandbox, and announce BM Startup Hub.</span>
     </section>
@@ -591,4 +743,3 @@
   </script>
 </body>
 </html>
-

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banque Misr | Prototypes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --navy: #0d1b2f;
+      --mid: #1f4c7f;
+      --gold: #d4af37;
+      --muted: #4f5d75;
+      --panel: #ffffff;
+      --bg: #f6f8fc;
+      --border: rgba(13,27,47,0.08);
+      --shadow-soft: 0 14px 45px rgba(13,27,47,0.1);
+      --shadow-pill: 0 6px 22px rgba(13,27,47,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #f6f8fc 0%, #eef3fb 55%, #f6f8fc 100%);
+      color: var(--navy);
+      font-family: 'Space Grotesk', 'Source Sans Pro', sans-serif;
+      line-height: 1.6;
+      padding: 0 18px 48px;
+    }
+    a { color: inherit; }
+    .page { max-width: 1180px; margin: 0 auto; }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      background: rgba(246, 248, 252, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: 0.2px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; color: var(--muted); }
+    .nav-links a { padding: 8px 10px; border-radius: 10px; text-decoration: none; border: 1px solid transparent; }
+    .nav-links a:hover { border-color: var(--border); background: rgba(13,27,47,0.04); color: var(--navy); }
+    .nav-cta { padding: 9px 14px; border-radius: 12px; background: linear-gradient(120deg, rgba(212,175,55,0.9), rgba(31,76,127,0.8)); color: var(--navy); font-weight: 700; text-decoration: none; box-shadow: var(--shadow-pill); border: 1px solid rgba(13,27,47,0.06); }
+    .accent-strip { height: 12px; background: linear-gradient(90deg, var(--navy) 0%, var(--mid) 55%, var(--gold) 100%); border-radius: 0 0 16px 16px; margin: 0 -18px 24px; box-shadow: var(--shadow-soft); }
+    header.hero { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; padding: 16px 0 8px; }
+    @media (max-width: 960px) { header.hero { grid-template-columns: 1fr; } }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; background: rgba(31,76,127,0.12); border: 1px solid rgba(31,76,127,0.2); border-radius: 12px; color: var(--navy); font-weight: 700; letter-spacing: 0.2px; font-size: 13px; box-shadow: var(--shadow-pill); }
+    h1 { margin: 10px 0 10px; font-size: clamp(34px, 4.2vw, 48px); letter-spacing: -0.6px; line-height: 1.08; color: var(--navy); }
+    .lead { font-size: 17px; color: var(--muted); margin: 4px 0 10px; max-width: 880px; }
+    section { margin-top: 40px; }
+    .section-title { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+    .grid-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: start; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow-soft); }
+    .list { margin: 0; padding-left: 18px; color: var(--muted); }
+    .list li { margin-bottom: 8px; }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .pillar { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-soft); display: grid; gap: 10px; }
+    .pillar h3 { margin: 0; font-size: 18px; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    .tag { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 10px; font-size: 12px; background: rgba(31,76,127,0.12); border: 1px solid rgba(31,76,127,0.2); color: var(--navy); font-weight: 700; }
+    .table-wrap { overflow-x: auto; box-shadow: var(--shadow-soft); border-radius: 14px; border: 1px solid var(--border); background: var(--panel); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--navy); font-weight: 700; background: rgba(13,27,47,0.04); }
+    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .time-card { background: var(--panel); padding: 14px; border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); display: grid; gap: 8px; }
+    .time-card h4 { margin: 0; font-size: 16px; color: var(--navy); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .chip { padding: 6px 10px; border-radius: 999px; background: rgba(13,27,47,0.08); font-size: 12px; color: var(--muted); }
+    .cta { margin-top: 42px; padding: 18px; border-radius: 14px; background: linear-gradient(120deg, rgba(212,175,55,0.5), rgba(31,76,127,0.4)); color: var(--navy); font-weight: 700; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-soft); }
+    @media (max-width: 720px) {
+      body { padding: 0 12px 36px; }
+      .accent-strip { margin: 0 -12px 20px; }
+      .top-nav { align-items: flex-start; }
+      .nav-cta { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="top-nav" aria-label="Primary">
+      <div class="nav-brand"><i class="fa-solid fa-sitemap"></i> BM Prototypes</div>
+      <div class="nav-links">
+        <a href="index.html">Index</a>
+        <a href="#credit">Credit</a>
+        <a href="#venture">Venture Debt</a>
+        <a href="#banking">Banking</a>
+        <a href="#onboarding">Onboarding</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#support">Support</a>
+        <a href="#timeline">Timeline</a>
+      </div>
+      <a class="nav-cta" href="#cta">Talk to BM Team</a>
+    </nav>
+    <div class="accent-strip"></div>
+    <header class="hero" id="top">
+      <div>
+        <div class="eyebrow"><i class="fa-solid fa-layer-group"></i> Prototype Pages</div>
+        <h1>Dedicated pages for each Banque Misr startup prototype</h1>
+        <p class="lead">Use these deep-dive pages alongside the main index to walk stakeholders through each proposition, plus timeline, costing, and breakeven slides.</p>
+      </div>
+    </header>
+
+    <section id="credit">
+      <div class="section-title"><i class="fa-solid fa-briefcase"></i> Flexible Credit Facilities</div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="tag">Message</div>
+          <p>Non-dilutive growth capital replaces collateral-heavy SME loans with performance-linked repayment and VC-backed guarantees.</p>
+        </div>
+        <div class="pillar">
+          <div class="tag">Products</div>
+          <ul class="list">
+            <li>Revolving credit lines; borrow/repay/re-borrow.</li>
+            <li>Invoice factoring (≈80% advance).</li>
+            <li>Inventory & trade finance for imports and raw materials.</li>
+            <li>Revenue-based loans with variable repayment.</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="tag">Policy & Risk</div>
+          <ul class="list">
+            <li>Pricing: CIRR + margin; 1–2% origination.</li>
+            <li>Eligibility: 2+ years revenue or Series A+ VC backing.</li>
+            <li>No personal guarantees when strong investors present.</li>
+            <li>Adaptive covenants, sponsor/VC guarantees, export/import backstops.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="venture">
+      <div class="section-title"><i class="fa-solid fa-handshake"></i> Tailored Venture Debt</div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="tag">Message</div>
+          <p>Extend runway without founder dilution through medium-term, local-currency debt co-designed with VCs.</p>
+        </div>
+        <div class="pillar">
+          <div class="tag">Structure</div>
+          <ul class="list">
+            <li>EGP-only 3–5 year tenor.</li>
+            <li>Interest-only starter; 0.3% annual rate step-down after year 3.</li>
+            <li>Optional 1–5% warrants for upside; conversion-on-default option.</li>
+            <li>Cap at ~25% of last equity round; no personal guarantees.</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="tag">Risk & Partners</div>
+          <ul class="list">
+            <li>Co-lend with reputable VCs/IFC; clean cap table required.</li>
+            <li>Placement/origination fees and higher base rate (10–15%).</li>
+            <li>Guarantee programs where applicable; performance covenants.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="banking">
+      <div class="section-title"><i class="fa-solid fa-wallet"></i> Banking Services Platform</div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="tag">Message</div>
+          <p>All-in-one treasury and payments stack so startups avoid juggling banks and tools.</p>
+        </div>
+        <div class="pillar">
+          <div class="tag">Features</div>
+          <ul class="list">
+            <li>Multi-currency accounts; corporate cards with controls.</li>
+            <li>High-yield sweeps; invoicing, bill pay, payroll; accounting integrations.</li>
+            <li>Seamless FX wires; spend controls and real-time alerts.</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="tag">Pricing & Safeguards</div>
+          <ul class="list">
+            <li>Low/no fees for basics; FX margin on transfers; interchange on cards.</li>
+            <li>Premium bundles optional; faster credit decisioning for startups.</li>
+            <li>AI monitoring for irregular activity; soft limits pre-KYC completion.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="onboarding">
+      <div class="section-title"><i class="fa-solid fa-microchip"></i> Fully Digital Onboarding & APIs</div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="tag">Message</div>
+          <p>API-first banking rails turn BM into the default platform developers build on.</p>
+        </div>
+        <div class="pillar">
+          <div class="tag">APIs</div>
+          <ul class="list">
+            <li>Balances, transaction history, real-time payment initiation.</li>
+            <li>Virtual accounts, FX rates/conversion, webhooks.</li>
+            <li>SDKs (Python, Node.js, Java); sandbox with mock data.</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="tag">Security</div>
+          <ul class="list">
+            <li>OAuth2, token-based auth, IP allowlisting, encryption.</li>
+            <li>Throttling, transaction limits, AI anomaly detection.</li>
+            <li>Regular audits and penetration testing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <div class="section-title"><i class="fa-solid fa-city"></i> Ecosystem & Partnerships (BM Startup Hub)</div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="tag">Message</div>
+          <p>BM orchestrates investor, corporate, and mentor connections to drive tangible deals and pilots.</p>
+        </div>
+        <div class="pillar">
+          <div class="tag">Programs</div>
+          <ul class="list">
+            <li>VC and corporate matchmaking; curated intros.</li>
+            <li>Roundtables, founder dinners, demo days, hackathons.</li>
+            <li>Pilot/PoC facilitation with large corporates and government programs.</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="tag">Value</div>
+          <ul class="list">
+            <li>Pipeline for lending and venture debt; differentiated brand.</li>
+            <li>Revenue opportunities for startups; insight for corporates.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="section-title"><i class="fa-solid fa-rocket"></i> Startup Support Program</div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="tag">Message</div>
+          <p>Annual accelerator that builds a future lending and venture debt pipeline.</p>
+        </div>
+        <div class="pillar">
+          <div class="tag">Structure</div>
+          <ul class="list">
+            <li>5–10 startups per cohort; training, mentorship, founder meetups.</li>
+            <li>Pitch days, hackathons, and BM pilot access.</li>
+            <li>Convertible notes or grants; optional small equity stakes.</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="tag">Governance</div>
+          <ul class="list">
+            <li>Milestone-based releases; quarterly reviews.</li>
+            <li>Co-invest with DFIs and VC funds; risk-managed cohorts.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-title"><i class="fa-solid fa-flag"></i> 18-Month Timeline</div>
+      <div class="timeline">
+        <div class="time-card">
+          <h4>Phase 1 | 0–6 months</h4>
+          <ul class="list">
+            <li>Taskforce, budget, product specs for credit and venture debt.</li>
+            <li>Pilot with 5–10 startups; digital onboarding prototype.</li>
+            <li>Hire startup RMs and digital PM; start API/KYC build.</li>
+          </ul>
+          <div class="chips">
+            <div class="chip">KPI: pilot apps</div>
+            <div class="chip">KPI: digital account live</div>
+          </div>
+        </div>
+        <div class="time-card">
+          <h4>Phase 2 | 6–12 months</h4>
+          <ul class="list">
+            <li>Launch tiered credit + venture debt suite.</li>
+            <li>Full digital onboarding and API docs live.</li>
+            <li>Hackathon + summit; train branches and analysts.</li>
+          </ul>
+          <div class="chips">
+            <div class="chip">KPI: 50 accounts</div>
+            <div class="chip">KPI: loan volume</div>
+          </div>
+        </div>
+        <div class="time-card">
+          <h4>Phase 3 | 12–18 months</h4>
+          <ul class="list">
+            <li>Refine risk models with live data; adjust provisions.</li>
+            <li>Add AP/AR automation, CFO advisory, analytics dashboard.</li>
+            <li>Expand beyond Cairo; syndication partnerships.</li>
+          </ul>
+          <div class="chips">
+            <div class="chip">KPI: 100+ clients</div>
+            <div class="chip">KPI: combined ratio</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="costing">
+      <div class="section-title"><i class="fa-solid fa-table"></i> Activity-Based Costing (Illustrative)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Activity</th>
+              <th>Driver</th>
+              <th>Type</th>
+              <th>Fixed/Var</th>
+              <th>Est. Cost Y1 (EGP)</th>
+              <th>Est. Cost Y2 (EGP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Digital Onboarding Development</td><td>Project hours</td><td>Direct</td><td>Fixed</td><td>10,000,000</td><td>2,000,000</td></tr>
+            <tr><td>KYC/Compliance per account</td><td># onboarded</td><td>Direct</td><td>Variable</td><td>250,000</td><td>500,000</td></tr>
+            <tr><td>Credit Underwriting per loan</td><td># loans</td><td>Direct</td><td>Variable</td><td>1,500,000</td><td>3,000,000</td></tr>
+            <tr><td>Relationship Management</td><td>Portfolio size</td><td>Direct</td><td>Mixed</td><td>2,200,000</td><td>3,800,000</td></tr>
+            <tr><td>Customer Support</td><td># active startups</td><td>Direct</td><td>Variable</td><td>500,000</td><td>1,000,000</td></tr>
+            <tr><td>Marketing & Events</td><td>Campaigns/events</td><td>Indirect</td><td>Mixed</td><td>1,000,000</td><td>1,200,000</td></tr>
+            <tr><td>Ecosystem Partnerships</td><td>Partners/programs</td><td>Indirect</td><td>Mixed</td><td>500,000</td><td>600,000</td></tr>
+            <tr><td>IT Maintenance & Hosting</td><td>Users/API calls</td><td>Indirect</td><td>Mixed</td><td>2,000,000</td><td>2,500,000</td></tr>
+            <tr><td>Training & HR</td><td>Staff count</td><td>Indirect</td><td>Mixed</td><td>200,000</td><td>300,000</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td></td><td></td><td><strong>18,000,000</strong></td><td><strong>14,900,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lead" style="margin-top:10px;">Allocation ideas: IT by transaction/API volume; Compliance by KYC cases; HR/Admin by staff days; review drivers quarterly.</p>
+    </section>
+
+    <section id="breakeven">
+      <div class="section-title"><i class="fa-solid fa-chart-line"></i> Breakeven & Scaling</div>
+      <div class="grid-two">
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Revenue & Contribution</h3>
+          <ul class="list">
+            <li>Y1 loan book ~250M EGP (50 startups × 5M limit × 50% use) → ~25M EGP interest at 10%.</li>
+            <li>Y2 loan book ~500M EGP → ~50M EGP interest; upside if utilization hits 75%.</li>
+            <li>Contribution per startup ~100–125k EGP after variable costs; track cohort loss data.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Breakeven Check</h3>
+          <ul class="list">
+            <li>Fixed costs ~10M EGP → breakeven ≈80–100 startups.</li>
+            <li>Higher utilization lowers breakeven; higher losses (15%) pushes above 100.</li>
+            <li>Reprice and adjust provisions after Year 1 based on actual performance.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="cta">
+      <div><i class="fa-solid fa-rocket"></i> Use these pages as standalone walkthroughs during stakeholder reviews.</div>
+      <span>Link this file from the main nav on index.html to give quick access to deep dives.</span>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BM Prototype | Ecosystem & Partnerships</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root { --navy:#0d1b2f; --mid:#1f4c7f; --gold:#d4af37; --muted:#4f5d75; --panel:#fff; --bg:#f6f8fc; --border:rgba(13,27,47,0.08); --shadow:0 14px 45px rgba(13,27,47,0.1); }
+    *{box-sizing:border-box;} body{margin:0;background:linear-gradient(135deg,#f6f8fc 0%,#eef3fb 55%,#f6f8fc 100%);color:var(--navy);font-family:'Space Grotesk',sans-serif;line-height:1.6;padding:0 18px 48px;}
+    a{color:inherit;text-decoration:none;} .page{max-width:1180px;margin:0 auto;}
+    .top-nav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;margin:0 -18px 6px;background:rgba(246,248,252,0.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);box-shadow:0 12px 30px rgba(13,27,47,0.08);}
+    .nav-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);letter-spacing:0.2px;padding:8px 10px;border-radius:12px;background:rgba(13,27,47,0.04);}
+    .nav-links{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;gap:8px;font-size:14px;color:var(--muted);align-items:center;overflow-x:auto;padding:6px 6px 6px 0;scrollbar-width:thin;}
+    .nav-links::-webkit-scrollbar{height:6px;} .nav-links::-webkit-scrollbar-thumb{background:rgba(13,27,47,0.18);border-radius:999px;}
+    .nav-links a{position:relative;padding:10px 12px;border-radius:12px;text-decoration:none;border:1px solid transparent;transition:all 0.15s ease;background:rgba(13,27,47,0.02);}
+    .nav-links a:hover{border-color:rgba(13,27,47,0.08);color:var(--navy);background:rgba(13,27,47,0.05);}
+    .nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:999px;background:linear-gradient(90deg,var(--mid),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform 0.15s ease;}
+    .nav-links a:hover::after{transform:scaleX(1);}
+    .nav-cta{padding:10px 14px;border-radius:12px;background:linear-gradient(120deg,rgba(212,175,55,0.95),rgba(31,76,127,0.85));color:var(--navy);font-weight:800;border:1px solid rgba(13,27,47,0.06);white-space:nowrap;box-shadow:var(--shadow);}
+    .accent{height:12px;background:linear-gradient(90deg,var(--navy),var(--mid),var(--gold));border-radius:0 0 16px 16px;margin:0 -18px 24px;box-shadow:var(--shadow);}
+    header.hero{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:start;padding:16px 0 8px;} @media(max-width:960px){header.hero{grid-template-columns:1fr;}}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(31,76,127,0.12);border:1px solid rgba(31,76,127,0.2);border-radius:12px;font-weight:700;font-size:13px;}
+    h1{margin:10px 0;font-size:clamp(34px,4.2vw,48px);letter-spacing:-0.6px;line-height:1.08;}
+    .lead{font-size:17px;color:var(--muted);margin:4px 0 10px;max-width:880px;}
+    section{margin-top:36px;} .title{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:700;margin-bottom:12px;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+    .list{margin:0;padding-left:18px;color:var(--muted);} .list li{margin-bottom:8px;}
+    .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(13,27,47,0.06);font-size:12px;font-weight:700;color:var(--navy);}
+    .layout{background:var(--panel);border:1px dashed rgba(13,27,47,0.2);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+    .cta{margin-top:42px;padding:18px;border-radius:14px;background:linear-gradient(120deg,rgba(212,175,55,0.5),rgba(31,76,127,0.4));color:var(--navy);font-weight:700;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);}
+    .inputs{display:grid;gap:10px;margin-top:8px;}
+    label{font-size:13px;color:var(--navy);font-weight:700;}
+    select, input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;font-family:'Space Grotesk',sans-serif;}
+    button{padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:linear-gradient(120deg,rgba(212,175,55,0.8),rgba(31,76,127,0.8));color:var(--navy);font-weight:700;cursor:pointer;}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(31,76,127,0.08);color:var(--navy);font-weight:700;font-size:12px;}
+    .matches{display:grid;gap:8px;margin-top:10px;}
+    .match{background:rgba(13,27,47,0.05);padding:10px;border-radius:10px;}
+    @media(max-width:720px){body{padding:0 12px 36px;} .accent{margin:0 -12px 20px;} .top-nav{grid-template-columns:1fr;gap:8px;padding:10px 12px;} .nav-links{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));overflow:visible;} .nav-cta{width:100%;text-align:center;}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="top-nav" aria-label="Primary">
+      <div class="nav-brand"><i class="fa-solid fa-tower-broadcast"></i> BM Startup Suite</div>
+      <div class="nav-links">
+        <a href="prototype-credit.html">Credit</a>
+        <a href="prototype-venture-debt.html">Venture Debt</a>
+        <a href="prototype-banking.html">Banking</a>
+        <a href="prototype-open-apis.html">APIs</a>
+        <a href="prototype-ecosystem.html">Ecosystem</a>
+        <a href="prototype-support.html">Support</a>
+      </div>
+      <a class="nav-cta" href="index.html#cta">Talk to BM Team</a>
+    </nav>
+    <div class="accent"></div>
+    <header class="hero">
+      <div>
+        <div class="eyebrow"><i class="fa-solid fa-layer-group"></i> Prototype – BM Startup Hub Platform</div>
+        <h1>Curated ecosystem that drives real deals, pilots, and capital access</h1>
+        <p class="lead">Show BM as the orchestrator: events, matchmaking, and resources that go beyond lending.</p>
+      </div>
+      <div class="layout">
+        <div class="tag">Visual Layout</div>
+        <p class="lead" style="margin:8px 0 0;">Three columns: Upcoming Events (VC Roundtables, Demo Days, Hackathons) with dates and RSVP; AI Matches (“3 new investors recommended”, “2 corporates seeking pilots”); Resource Library with templates (NDA, Term Sheet, Compliance checklist) and partner offers. CTA bar: “Book a Matchmaking Session”.</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="title"><i class="fa-solid fa-wand-magic-sparkles"></i> Interactive Ecosystem Preview</div>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">Upcoming Events</div>
+          <ul class="list" id="events"></ul>
+        </div>
+        <div class="card">
+          <div class="tag">AI Matches</div>
+          <div class="inputs">
+            <label for="sector">Sector focus</label>
+            <select id="sector">
+              <option value="fintech">Fintech</option>
+              <option value="health">Health</option>
+              <option value="logistics">Logistics</option>
+              <option value="saas">SaaS</option>
+              <option value="ecommerce">E-commerce</option>
+            </select>
+            <button id="matchBtn"><i class="fa-solid fa-bolt"></i> Generate matches</button>
+          </div>
+          <div class="matches" id="matches"></div>
+        </div>
+        <div class="card">
+          <div class="tag">Resource Library</div>
+          <ul class="list">
+            <li>NDA template</li>
+            <li>Term sheet (venture debt)</li>
+            <li>Compliance checklist</li>
+            <li>Pilot playbook with corporates</li>
+          </ul>
+          <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            <div class="pill">VC discounts</div>
+            <div class="pill">Cloud credits</div>
+            <div class="pill">Legal clinics</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="title"><i class="fa-solid fa-bullseye"></i> Message to Convey</div>
+      <div class="card">
+        BM is more than a bank: it is the central orchestrator of Egypt’s startup ecosystem, delivering investors, customers, and know-how—not just capital.
+      </div>
+    </section>
+
+    <section>
+      <div class="title"><i class="fa-solid fa-list-check"></i> Platform Elements</div>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">Matchmaking</div>
+          <ul class="list">
+            <li>Startup–VC curated introductions; angel/VC lists by sector.</li>
+            <li>Startup–corporate pilots and procurement pathways.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="tag">Events</div>
+          <ul class="list">
+            <li>Industry roundtables, founder dinners, demo days, hackathons.</li>
+            <li>Sponsored innovation challenges with multinational partners.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="tag">Value Proposition</div>
+          <ul class="list">
+            <li>Visibility and high-quality networking that convert to deals.</li>
+            <li>Pipeline for BM lending and venture debt; brand differentiation vs. CIB/QNB/NBE.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div><i class="fa-solid fa-rocket"></i> Use this page to show BM’s role as the ecosystem hub, not just a lender.</div>
+      <span>Top nav keeps access to other prototypes and the main index.</span>
+    </section>
+  </div>
+  <script>
+    const eventsData = [
+      { name: "VC Roundtable", date: "Jan 15", type: "Investors" },
+      { name: "Demo Day", date: "Feb 02", type: "Showcase" },
+      { name: "Corp Pilot Clinic", date: "Feb 20", type: "Pilots" },
+      { name: "Founder Dinner", date: "Mar 05", type: "Networking" }
+    ];
+    const eventsList = document.getElementById('events');
+    eventsData.forEach(e => {
+      const li = document.createElement('li');
+      li.textContent = `${e.name} — ${e.date} (${e.type})`;
+      eventsList.appendChild(li);
+    });
+
+    const investors = {
+      fintech: ["Cairo Fintech Fund", "Nile Ventures", "MENA Payments Angels"],
+      health: ["HealthX Capital", "MedTech Partners", "Clinique Ventures"],
+      logistics: ["Supply Chain VC", "Route Capital", "Desert Logistics Angels"],
+      saas: ["CloudStack Ventures", "SaaS First", "Subscription Partners"],
+      ecommerce: ["Cart Capital", "RetailTech Fund", "Marketplace Angels"]
+    };
+    const corporates = {
+      fintech: ["Major bank pilot", "Wallet partner"],
+      health: ["Hospital group pilot", "Insurance API partner"],
+      logistics: ["Fleet pilot", "3PL partnership"],
+      saas: ["ERP reseller", "Channel partner"],
+      ecommerce: ["Marketplace integration", "Retail procurement"]
+    };
+    const sector = document.getElementById('sector');
+    const matches = document.getElementById('matches');
+    const matchBtn = document.getElementById('matchBtn');
+    function renderMatches() {
+      const sec = sector.value;
+      matches.innerHTML = "";
+      const inv = investors[sec] || [];
+      const corp = corporates[sec] || [];
+      [...inv.slice(0,2), ...corp.slice(0,2)].forEach(name => {
+        const div = document.createElement('div');
+        div.className = 'match';
+        div.textContent = name;
+        matches.appendChild(div);
+      });
+      const note = document.createElement('small');
+      note.textContent = "You have new recommended investors/corporates.";
+      matches.appendChild(note);
+    }
+    matchBtn.addEventListener('click', renderMatches);
+    renderMatches();
+  </script>
+</body>
+</html>

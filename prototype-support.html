@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BM Prototype | Startup Support Program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root { --navy:#0d1b2f; --mid:#1f4c7f; --gold:#d4af37; --muted:#4f5d75; --panel:#fff; --bg:#f6f8fc; --border:rgba(13,27,47,0.08); --shadow:0 14px 45px rgba(13,27,47,0.1); }
+    *{box-sizing:border-box;} body{margin:0;background:linear-gradient(135deg,#f6f8fc 0%,#eef3fb 55%,#f6f8fc 100%);color:var(--navy);font-family:'Space Grotesk',sans-serif;line-height:1.6;padding:0 18px 48px;}
+    a{color:inherit;text-decoration:none;} .page{max-width:1180px;margin:0 auto;}
+    .top-nav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;margin:0 -18px 6px;background:rgba(246,248,252,0.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);box-shadow:0 12px 30px rgba(13,27,47,0.08);}
+    .nav-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);letter-spacing:0.2px;padding:8px 10px;border-radius:12px;background:rgba(13,27,47,0.04);}
+    .nav-links{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;gap:8px;font-size:14px;color:var(--muted);align-items:center;overflow-x:auto;padding:6px 6px 6px 0;scrollbar-width:thin;}
+    .nav-links::-webkit-scrollbar{height:6px;} .nav-links::-webkit-scrollbar-thumb{background:rgba(13,27,47,0.18);border-radius:999px;}
+    .nav-links a{position:relative;padding:10px 12px;border-radius:12px;text-decoration:none;border:1px solid transparent;transition:all 0.15s ease;background:rgba(13,27,47,0.02);}
+    .nav-links a:hover{border-color:rgba(13,27,47,0.08);color:var(--navy);background:rgba(13,27,47,0.05);}
+    .nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:999px;background:linear-gradient(90deg,var(--mid),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform 0.15s ease;}
+    .nav-links a:hover::after{transform:scaleX(1);}
+    .nav-cta{padding:10px 14px;border-radius:12px;background:linear-gradient(120deg,rgba(212,175,55,0.95),rgba(31,76,127,0.85));color:var(--navy);font-weight:800;border:1px solid rgba(13,27,47,0.06);white-space:nowrap;box-shadow:var(--shadow);}
+    .accent{height:12px;background:linear-gradient(90deg,var(--navy),var(--mid),var(--gold));border-radius:0 0 16px 16px;margin:0 -18px 24px;box-shadow:var(--shadow);}
+    header.hero{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:start;padding:16px 0 8px;} @media(max-width:960px){header.hero{grid-template-columns:1fr;}}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(31,76,127,0.12);border:1px solid rgba(31,76,127,0.2);border-radius:12px;font-weight:700;font-size:13px;}
+    h1{margin:10px 0;font-size:clamp(34px,4.2vw,48px);letter-spacing:-0.6px;line-height:1.08;}
+    .lead{font-size:17px;color:var(--muted);margin:4px 0 10px;max-width:880px;}
+    section{margin-top:36px;} .title{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:700;margin-bottom:12px;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+    .list{margin:0;padding-left:18px;color:var(--muted);} .list li{margin-bottom:8px;}
+    .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(13,27,47,0.06);font-size:12px;font-weight:700;color:var(--navy);}
+    .layout{background:var(--panel);border:1px dashed rgba(13,27,47,0.2);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+    .cta{margin-top:42px;padding:18px;border-radius:14px;background:linear-gradient(120deg,rgba(212,175,55,0.5),rgba(31,76,127,0.4));color:var(--navy);font-weight:700;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);}
+    .inputs{display:grid;gap:10px;margin-top:8px;}
+    label{font-size:13px;color:var(--navy);font-weight:700;}
+    input, select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;font-family:'Space Grotesk',sans-serif;}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(31,76,127,0.08);color:var(--navy);font-weight:700;font-size:12px;}
+    .stat{display:grid;gap:4px;}
+    @media(max-width:720px){body{padding:0 12px 36px;} .accent{margin:0 -12px 20px;} .top-nav{grid-template-columns:1fr;gap:8px;padding:10px 12px;} .nav-links{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));overflow:visible;} .nav-cta{width:100%;text-align:center;}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="top-nav" aria-label="Primary">
+      <div class="nav-brand"><i class="fa-solid fa-tower-broadcast"></i> BM Startup Suite</div>
+      <div class="nav-links">
+        <a href="prototype-credit.html">Credit</a>
+        <a href="prototype-venture-debt.html">Venture Debt</a>
+        <a href="prototype-banking.html">Banking</a>
+        <a href="prototype-open-apis.html">APIs</a>
+        <a href="prototype-ecosystem.html">Ecosystem</a>
+        <a href="prototype-support.html">Support</a>
+      </div>
+      <a class="nav-cta" href="index.html#cta">Talk to BM Team</a>
+    </nav>
+    <div class="accent"></div>
+    <header class="hero">
+      <div>
+        <div class="eyebrow"><i class="fa-solid fa-layer-group"></i> Prototype – BM Startup Support Program</div>
+        <h1>Accelerator and support engine that feeds the lending and venture debt pipeline</h1>
+        <p class="lead">Visualize how BM nurtures early-stage startups with training, mentorship, grants/convertibles, and pilots.</p>
+      </div>
+      <div class="layout">
+        <div class="tag">Visual Layout</div>
+        <p class="lead" style="margin:8px 0 0;">Cohort dashboard: tiles for each startup with stage, sector, and “Pilot with BM” status. Right rail: schedule (workshops, pitch day), mentor directory, and milestone tracker (fundraising readiness, compliance, product-market fit). CTA buttons: “Join Next Cohort”, “Book Mentor Session”.</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="title"><i class="fa-solid fa-gauge"></i> Cohort Snapshot (Interactive)</div>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">Cohort Size & Budget</div>
+          <div class="inputs">
+            <label for="cohort">Cohort size</label>
+            <input id="cohort" type="number" value="8" min="5" max="12">
+            <label for="grant">Grant/convertible per startup (EGP)</label>
+            <input id="grant" type="number" value="500000" step="25000">
+          </div>
+          <div class="stat">
+            <div class="pill">Total budget</div>
+            <strong id="budget">EGP 4,000,000</strong>
+            <small>Milestone-based releases.</small>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tag">Milestone Progress</div>
+          <ul class="list" id="milestones"></ul>
+        </div>
+        <div class="card">
+          <div class="tag">Upcoming Activities</div>
+          <ul class="list" id="activities"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="title"><i class="fa-solid fa-bullseye"></i> Message to Convey</div>
+      <div class="card">
+        BM builds long-term relationships early—equipping startups with knowledge, capital access, and pilots—creating a pipeline for future lending and venture debt.
+      </div>
+    </section>
+
+    <section>
+      <div class="title"><i class="fa-solid fa-list-check"></i> Program Elements</div>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">Services</div>
+          <ul class="list">
+            <li>Fundraising and financial literacy training; regulatory workshops.</li>
+            <li>Mentorship from BM executives; founder meetups; pitch days.</li>
+            <li>Hackathons and pilot integrations with BM departments.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="tag">Capital</div>
+          <ul class="list">
+            <li>Convertible notes or grants; optional small equity stakes.</li>
+            <li>Milestone-based releases; quarterly reviews.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="tag">Risk Management</div>
+          <ul class="list">
+            <li>Limit cohort size (5–10 per year); co-invest with DFIs/VCs.</li>
+            <li>Structured progress tracking to inform future credit decisions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div><i class="fa-solid fa-rocket"></i> Use this page to show BM’s pipeline-building accelerator and support model.</div>
+      <span>Navigation links connect all prototypes and the main index for seamless presenting.</span>
+    </section>
+  </div>
+  <script>
+    const fmt = (n) => "EGP " + (Number(n)||0).toLocaleString("en-US");
+    const cohort = document.getElementById('cohort');
+    const grant = document.getElementById('grant');
+    const budget = document.getElementById('budget');
+    function updateBudget() {
+      const c = Math.min(Math.max(Number(cohort.value)||0,5),12);
+      cohort.value = c;
+      const g = Number(grant.value)||0;
+      budget.textContent = fmt(c * g);
+    }
+    cohort.addEventListener('input', updateBudget);
+    grant.addEventListener('input', updateBudget);
+    updateBudget();
+
+    const milestones = document.getElementById('milestones');
+    const milestoneData = [
+      "Fundraising readiness: 60%",
+      "Regulatory training: 40%",
+      "Pilot integration: 25%",
+      "Pitch day prep: 10%"
+    ];
+    milestoneData.forEach(m => {
+      const li = document.createElement('li');
+      li.textContent = m;
+      milestones.appendChild(li);
+    });
+
+    const activities = document.getElementById('activities');
+    ["Workshop: Financial literacy (Jan 10)", "Mentor 1:1 sessions (Jan 15)", "Hackathon (Jan 30)", "Pitch day (Feb 20)"].forEach(a => {
+      const li = document.createElement('li');
+      li.textContent = a;
+      activities.appendChild(li);
+    });
+  </script>
+</body>
+</html>
